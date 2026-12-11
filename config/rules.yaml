@@ -1,0 +1,92 @@
+tax:
+  financial_year: "FY 2026-27"
+  regime: "new"
+  standard_deduction: 75000
+  cess_rate: 0.04
+  slabs:
+    - {up_to: 400000, rate: 0.00}
+    - {up_to: 800000, rate: 0.05}
+    - {up_to: 1200000, rate: 0.10}
+    - {up_to: 1600000, rate: 0.15}
+    - {up_to: 2000000, rate: 0.20}
+    - {up_to: 2400000, rate: 0.25}
+    - {up_to: null, rate: 0.30}
+  rebate:
+    income_limit: 1200000
+    maximum: 60000
+    marginal_relief: true
+  surcharge:
+    - {threshold: 5000000, rate: 0.10}
+    - {threshold: 10000000, rate: 0.15}
+    - {threshold: 20000000, rate: 0.25}
+salary:
+  pf_rate: 0.12
+  pf_wage_cap: 15000
+  gratuity_rate: 0.0481
+# Professional tax is state-specific. Where a verified slab is not encoded,
+# default to zero and flag this limitation in README rather than guessing.
+states:
+  Andhra Pradesh: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Arunachal Pradesh: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Assam: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Bihar: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Chhattisgarh: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Goa: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Gujarat: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Haryana: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Himachal Pradesh: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Jharkhand: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Karnataka:
+    annual_amount: 2500
+    professional_tax:
+      - {monthly_from: 0, monthly_to: 24999, monthly_amount: 0}
+      - {monthly_from: 25000, monthly_amount: 200}
+  Kerala: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Madhya Pradesh: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Maharashtra:
+    annual_amount: 2500
+    professional_tax:
+      - {monthly_from: 0, monthly_to: 7499, monthly_amount: 0}
+      - {monthly_from: 7500, monthly_to: 9999, monthly_amount: 175}
+      - {monthly_from: 10000, monthly_amount: 200}
+  Manipur: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Meghalaya: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Mizoram: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Nagaland: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Odisha: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Punjab: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Rajasthan: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Sikkim: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Tamil Nadu: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Telangana: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Tripura: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Uttar Pradesh: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Uttarakhand: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  West Bengal: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Andaman and Nicobar Islands: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Chandigarh: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Dadra and Nagar Haveli and Daman and Diu: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Delhi: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Jammu and Kashmir: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Ladakh: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Lakshadweep: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+  Puducherry: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
+cities:
+  Karnataka: [Bengaluru, Mysuru, Mangaluru, Hubballi, Belagavi, Shivamogga, Tumakuru, Davanagere, Ballari, Vijayapura]
+  Maharashtra: [Mumbai, Pune, Nagpur, Nashik, Thane, Navi Mumbai, Aurangabad]
+  Delhi: [New Delhi, Delhi]
+  Telangana: [Hyderabad, Warangal, Karimnagar]
+  Tamil Nadu: [Chennai, Coimbatore, Madurai, Tiruchirappalli, Salem]
+  West Bengal: [Kolkata, Howrah, Durgapur]
+  Gujarat: [Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar]
+  Uttar Pradesh: [Noida, Ghaziabad, Lucknow, Kanpur, Agra, Varanasi, Prayagraj]
+  Haryana: [Gurugram, Faridabad, Panipat, Ambala]
+  Kerala: [Kochi, Thiruvananthapuram, Kozhikode, Thrissur]
+  Andhra Pradesh: [Visakhapatnam, Vijayawada, Guntur, Tirupati]
+  Rajasthan: [Jaipur, Jodhpur, Udaipur, Kota]
+  Punjab: [Chandigarh, Ludhiana, Amritsar, Jalandhar]
+  Odisha: [Bhubaneswar, Cuttack, Rourkela]
+  Madhya Pradesh: [Indore, Bhopal, Jabalpur, Gwalior]
+  Jharkhand: [Ranchi, Jamshedpur, Dhanbad]
+  Bihar: [Patna, Gaya, Muzaffarpur]
+  Assam: [Guwahati, Dibrugarh, Silchar]

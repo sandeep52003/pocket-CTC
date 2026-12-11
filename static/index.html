@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket CTC 2.0 — Salary Calculator</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">₹</span><div><b>Pocket CTC</b><small>2.0 · India salary estimator</small></div></div><span class="fy" id="fy">FY 2026–27 · New regime</span></header>
+<main class="layout">
+<section class="intro"><p class="eyebrow">KNOW YOUR TAKE-HOME</p><h1>Your CTC,<br><em>made clear.</em></h1><p>Estimate monthly in-hand pay with transparent salary components, tax and deductions.</p></section>
+<section class="panel form-panel">
+<div class="panel-head"><div><span class="step">01 / INPUTS</span><h2>Salary details</h2></div><span class="live">● Live estimate</span></div>
+<form id="salary-form">
+<label>Annual CTC <div class="money-input"><span>₹</span><input id="ctc" type="number" min="1" step=".1" value="12" required><b>LPA</b></div></label>
+<div class="two">
+<label>Basic salary <select id="basic"><option value="40">40% of CTC</option><option value="35">35% of CTC</option><option value="45">45% of CTC</option><option value="50">50% of CTC</option><option value="30">30% of CTC</option></select></label>
+<label>Provident Fund <select id="pf"><option value="basic">12% of basic</option><option value="capped">12% capped at ₹15,000 wage</option><option value="none">Exclude PF</option></select></label>
+</div>
+<div class="two">
+<label>State / UT <select id="state"></select></label>
+<label>City <select id="city"></select></label>
+</div>
+<div class="checks"><label><input id="gratuity" type="checkbox" checked> Include employer gratuity in CTC</label><label><input id="standard" type="checkbox" checked> Apply standard deduction</label></div>
+<button type="submit">Calculate take-home <span>↗</span></button>
+<p class="disclaimer">Estimates only. Actual payroll depends on your offer structure, exemptions and employer policies.</p>
+</form>
+</section>
+<section class="result-panel" id="results">
+<div class="result-top"><div><span class="step">02 / YOUR ESTIMATE</span><h2>Monthly in-hand</h2></div><span class="tag">Indicative</span></div>
+<div class="takehome"><small>ESTIMATED TAKE-HOME / MONTH</small><strong id="monthly">₹ —</strong><span id="annual">Annual take-home: —</span></div>
+<div class="metrics"><div><small>Monthly gross</small><b id="gross">—</b></div><div><small>Monthly deductions</small><b id="deductions">—</b></div><div><small>Annual income tax</small><b id="tax">—</b></div></div>
+<div class="charts"><div class="chart-card"><h3>Annual salary breakup</h3><canvas id="breakup"></canvas></div><div class="chart-card"><h3>Monthly deductions</h3><canvas id="deduct"></canvas></div></div>
+<div class="detail"><h3>Annual breakdown</h3><div id="breakdown"></div></div>
+<div class="detail"><h3>Tax calculation</h3><div id="taxdetail"></div></div>
+</section>
+</main>
+<footer>POCKET CTC 2.0 <span>Built for transparent salary planning · India</span></footer>
+<script src="/static/app.js"></script>
+</body></html>
