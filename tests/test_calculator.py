@@ -41,11 +41,25 @@ def test_pf_capped_mode_uses_annualised_wage_ceiling():
                         "standard_deduction": True}, RULES)
     assert result["employer_pf_annual"] == Decimal("21600")
 
+def test_karnataka_annual_professional_tax_is_zero_below_threshold():
+    result = calculate({"ctc_lpa": 2.8, "basic_percent": 40, "state": "Karnataka",
+                        "pf_mode": "none", "include_gratuity": False,
+                        "standard_deduction": False}, RULES)
+    assert result["professional_tax_annual"] == Decimal("0")
+
+
 def test_karnataka_annual_professional_tax_is_2500():
     result = calculate({"ctc_lpa": 12, "basic_percent": 40, "state": "Karnataka",
                         "pf_mode": "none", "include_gratuity": False,
                         "standard_deduction": True}, RULES)
     assert result["professional_tax_annual"] == Decimal("2500")
+
+def test_maharashtra_annual_professional_tax_is_zero_below_threshold():
+    result = calculate({"ctc_lpa": 1.0, "basic_percent": 40, "state": "Maharashtra",
+                        "pf_mode": "none", "include_gratuity": False,
+                        "standard_deduction": False}, RULES)
+    assert result["professional_tax_annual"] == Decimal("0")
+
 
 def test_high_income_surcharge_is_applied():
     result = income_tax(6000000, RULES)
