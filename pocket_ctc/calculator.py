@@ -99,7 +99,12 @@ def calculate(payload, rules=None):
     monthly_gross = gross_annual / D("12")
     pt_monthly = professional_tax(monthly_gross, state, rules)
     state_cfg = next((v for k, v in rules["states"].items() if k.casefold() == str(state).casefold()), {})
+    annual_threshold = state_cfg.get("annual_threshold_monthly")
     annual_pt = D(state_cfg.get("annual_amount", pt_monthly * D("12")))
+    if annual_threshold is not None and monthly_gross < D(annual_threshold):
+        annual_pt = ZERO
+    else:
+        annual_pt = max(ZERO, annual_pt)
     pt_monthly = annual_pt / D("12")
     annual_take_home = gross_annual - employee_pf - annual_pt - tax["total_tax"]
     monthly_take_home = annual_take_home / D("12")
