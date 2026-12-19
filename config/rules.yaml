@@ -37,6 +37,7 @@ states:
   Himachal Pradesh: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
   Jharkhand: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
   Karnataka:
+    annual_threshold_monthly: 25000
     annual_amount: 2500
     professional_tax:
       - {monthly_from: 0, monthly_to: 24999, monthly_amount: 0}
@@ -44,6 +45,7 @@ states:
   Kerala: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
   Madhya Pradesh: {professional_tax: [{monthly_from: 0, monthly_amount: 0}]}
   Maharashtra:
+    annual_threshold_monthly: 10000
     annual_amount: 2500
     professional_tax:
       - {monthly_from: 0, monthly_to: 7499, monthly_amount: 0}
